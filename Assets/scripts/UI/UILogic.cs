@@ -24,7 +24,7 @@ void OnEnable() //OnEnable en vez de Start para poder usar la funcion setActive 
 
     idlePanel.anchoredPosition = new Vector2(0, 0); //lo coloca donde deberia estar
 
-    buildPanel.anchoredPosition = new Vector2(0, -300); 
+    buildPanel.anchoredPosition = new Vector2(0, -600); 
     placingPanel.anchoredPosition = new Vector2(0, 1000);
     deletePanel.anchoredPosition = new Vector2(0, 1000);
     movePanel.anchoredPosition = new Vector2(0, 1000);
@@ -57,7 +57,7 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
 {
     if (state == manager.IdleState)
     {
-        LeanTween.moveY(idlePanel, 100, 0.2f);
+        LeanTween.moveY(idlePanel, 0, 0.2f);
 
         if (placingPanel.anchoredPosition != new Vector2(0, 1000))
             {
@@ -75,13 +75,17 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
             {
                 LeanTween.moveY(rotatePanel, 300, 0.2f);
             }
+        if (buildPanel.anchoredPosition != new Vector2(0, -600))
+            {
+                LeanTween.moveY(buildPanel, -600, 0.2f);
+            }
         //todos estos "if" revisan si estan bajados los paneles para subirlos nuevamente al volver a idle
 
     }
     if (state == manager.BuildState)
     {
         LeanTween.moveY(idlePanel, -300, 0.2f);
-        LeanTween.moveY(buildPanel, 300, 0.2f);
+        LeanTween.moveY(buildPanel, -10, 0.2f);
     }
     if (state == manager.PlacingState)
     {
