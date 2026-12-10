@@ -57,23 +57,23 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
 {
     if (state == manager.IdleState)
     {
-        LeanTween.moveY(idlePanel, 300, 0.2f);
+        LeanTween.moveY(idlePanel, 100, 0.2f);
 
         if (placingPanel.anchoredPosition != new Vector2(0, 1000))
             {
-                LeanTween.moveY(idlePanel, 300, 0.2f);
+                LeanTween.moveY(placingPanel, 300, 0.2f);
             }
         if (movePanel.anchoredPosition != new Vector2(0, 1000))
             {
-                LeanTween.moveY(idlePanel, 300, 0.2f);
+                LeanTween.moveY(movePanel, 300, 0.2f);
             }
         if (deletePanel.anchoredPosition != new Vector2(0, 1000))
             {
-                LeanTween.moveY(idlePanel, 300, 0.2f);
+                LeanTween.moveY(deletePanel, 300, 0.2f);
             }
         if (rotatePanel.anchoredPosition != new Vector2(0, 1000))
             {
-                LeanTween.moveY(idlePanel, 300, 0.2f);
+                LeanTween.moveY(rotatePanel, 300, 0.2f);
             }
         //todos estos "if" revisan si estan bajados los paneles para subirlos nuevamente al volver a idle
 
