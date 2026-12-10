@@ -2,22 +2,28 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    IGameState currentState;
+    BaseBuildState currentState;
+    public IdleState Idle = new IdleState();
+    public BuildState Build = new BuildState();
+    public DeleteState Delete = new DeleteState();
+    public MoveState Move = new MoveState();
+    public PlacingState Placing = new PlacingState();
+    public RotateState Rotate = new RotateState();
 
     void Start()
     {
-        ChangeState(new IdleState());
+        currentState = Idle;
+        currentState.EnterState(this);
     }
 
     void Update()
     {
-        currentState?.Execute(this);
+        currentState.UpdateState(this);
     }
 
-    public void ChangeState(IGameState newState)
+    public void SwitchState(BaseBuildState state)
     {
-        currentState?.Exit(this);
-        currentState = newState;
-        currentState.Enter(this);
+        currentState = state;
+        state.EnterState(this);
     }
 }

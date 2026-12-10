@@ -1,9 +1,8 @@
 using UnityEngine;
 
-
-public class IdleState : IGameState
+public class IdleState : BaseBuildState
 {
-    public void Enter(GameManager manager) { }
-    public void Execute(GameManager manager) { }
-    public void Exit(GameManager manager) { }
+    public override void EnterState(GameManager manager) { }
+    public override void UpdateState(GameManager manager) { }
+    public override void ExitState(GameManager manager) { }
 }
