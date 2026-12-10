@@ -1,18 +1,21 @@
+using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     BaseBuildState currentState;
-    public IdleState Idle = new IdleState();
-    public BuildState Build = new BuildState();
-    public DeleteState Delete = new DeleteState();
-    public MoveState Move = new MoveState();
-    public PlacingState Placing = new PlacingState();
-    public RotateState Rotate = new RotateState();
+    public IdleState IdleState = new IdleState();
+    public BuildState BuildState = new BuildState();
+    public DeleteState DeleteState = new DeleteState();
+    public MoveState MoveState = new MoveState();
+    public PlacingState PlacingState = new PlacingState();
+    public RotateState RotateState = new RotateState();
+
+    public event Action<BaseBuildState> StateChanged;
 
     void Start()
     {
-        currentState = Idle;
+        currentState = IdleState;
         currentState.EnterState(this);
     }
 
@@ -23,7 +26,9 @@ public class GameManager : MonoBehaviour
 
     public void SwitchState(BaseBuildState state)
     {
+        currentState?.ExitState(this);
         currentState = state;
         state.EnterState(this);
+        StateChanged?.Invoke(state);
     }
 }
