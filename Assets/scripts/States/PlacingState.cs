@@ -37,7 +37,7 @@ public class PlacingState : BaseBuildState
         bool overUI = EventSystem.current.IsPointerOverGameObject();
 
         Debug.Log("overUI: " + overUI);
-        
+
         if (!overUI && Physics.Raycast(ray, out var hit, 200f, manager.GroundMask))
         {
             ghost.SetActive(true);
@@ -50,6 +50,9 @@ public class PlacingState : BaseBuildState
                (manager.SelectedPlaceable.prefab,
                 ghost.transform.position,
                 ghost.transform.rotation);
+
+                manager.SwitchState(manager.BuildState);
+                return; //esto te devuelve al modo build tras colocar cada objeto
             }
         }
         else
