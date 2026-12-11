@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
 
     public void SwitchState(BaseBuildState state)
     {
+        Debug.Log("SwitchState -> " + state.GetType().Name);
         currentState?.ExitState(this);
         currentState = state;
         state.EnterState(this);

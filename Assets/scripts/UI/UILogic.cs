@@ -38,7 +38,12 @@ void OnEnable() //OnEnable en vez de Start para poder usar la funcion setActive 
      
 
     buildButton.onClick.AddListener(() => manager.SwitchState(manager.BuildState));
-    deleteButton.onClick.AddListener(() => manager.SwitchState(manager.DeleteState));
+     // UILogic.OnEnable
+deleteButton.onClick.AddListener(() =>
+{
+    Debug.Log("Botón Delete pulsado");
+    manager.SwitchState(manager.DeleteState);
+});
     moveButton.onClick.AddListener(() => manager.SwitchState(manager.MoveState));
     rotateButton.onClick.AddListener(() => manager.SwitchState(manager.RotateState));
     backButton.onClick.AddListener(() => manager.SwitchState(manager.IdleState));
