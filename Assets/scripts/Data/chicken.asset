@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5e7b1b4bf31a4c628459bf36dd78b8d, type: 3}
+  m_Name: chicken
+  m_EditorClassIdentifier: Assembly-CSharp::PlaceableData
+  displayName: Chicken
+  prefab: {fileID: 3440358214316194115, guid: f58932e8032c84838a1ad6acdc208e9f, type: 3}

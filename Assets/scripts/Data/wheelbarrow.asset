@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5e7b1b4bf31a4c628459bf36dd78b8d, type: 3}
+  m_Name: wheelbarrow
+  m_EditorClassIdentifier: Assembly-CSharp::PlaceableData
+  displayName: Wheelbarrow
+  prefab: {fileID: 1064385578067653028, guid: 9d07b3312143a4bd1afb04822a6a7742, type: 3}

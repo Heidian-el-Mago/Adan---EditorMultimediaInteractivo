@@ -11,6 +11,15 @@ public class GameManager : MonoBehaviour
     public PlacingState PlacingState = new PlacingState();
     public RotateState RotateState = new RotateState();
 
+    [Header("Colocación")]
+    [SerializeField] Camera mainCamera;
+    [SerializeField] LayerMask groundMask;
+    [SerializeField] Transform placedParent;   // opcional: carpeta donde cuelgan los objetos colocados
+
+    public Camera MainCamera => mainCamera;
+    public LayerMask GroundMask => groundMask;
+    public PlaceableData SelectedPlaceable { get; set; }
+
     public event Action<BaseBuildState> StateChanged;
 
     void Start()

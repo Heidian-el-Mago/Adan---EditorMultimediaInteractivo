@@ -16,6 +16,10 @@ public class UILogic : MonoBehaviour
     [SerializeField] Button moveButton;
     [SerializeField] Button rotateButton;
     [SerializeField] Button backButton; //te devuelve al menu inicial (idle)
+
+    [Header("Catálogo")]
+    [SerializeField] Button[] catalogButtons; // los 8 botones blancos
+    [SerializeField] PlaceableData[] catalogItems; // los 8 assets, en el mismo orden
     
 
 void OnEnable() //OnEnable en vez de Start para poder usar la funcion setActive para hacer los menus en el futuro
@@ -39,6 +43,14 @@ void OnEnable() //OnEnable en vez de Start para poder usar la funcion setActive 
     rotateButton.onClick.AddListener(() => manager.SwitchState(manager.RotateState));
     backButton.onClick.AddListener(() => manager.SwitchState(manager.IdleState));
     //en función del boton presionado pide al manager cambiar el estado
+
+    for (int i = 0; i < catalogButtons.Length; i++)
+{
+    PlaceableData item = catalogItems[i];   // copia local, imprescindible
+    catalogButtons[i].onClick.AddListener(() => OnCatalogItemClicked(item));
+}
+    //el codigo superior esta ligado a la fase de seleccion de mesh a colocar
+
 }
 
 void OnDisable()
@@ -51,6 +63,10 @@ void OnDisable()
     rotateButton.onClick.RemoveAllListeners();
     backButton.onClick.RemoveAllListeners();
     //para desactivar la interaccion con los botones
+
+    foreach (var b in catalogButtons)
+    b.onClick.RemoveAllListeners();
+    //y esto para desactivar el codigo vinculado a los botones especificos de la interfaz de Build
 }
 
 void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cuando un estado cambia
@@ -61,25 +77,26 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
 
         if (placingPanel.anchoredPosition != new Vector2(0, 1000))
             {
-                LeanTween.moveY(placingPanel, 300, 0.2f);
+                LeanTween.moveY(placingPanel, 1000, 0.2f);
             }
         if (movePanel.anchoredPosition != new Vector2(0, 1000))
             {
-                LeanTween.moveY(movePanel, 300, 0.2f);
+                LeanTween.moveY(movePanel, 1000, 0.2f);
             }
         if (deletePanel.anchoredPosition != new Vector2(0, 1000))
             {
-                LeanTween.moveY(deletePanel, 300, 0.2f);
+                LeanTween.moveY(deletePanel, 1000, 0.2f);
             }
         if (rotatePanel.anchoredPosition != new Vector2(0, 1000))
             {
-                LeanTween.moveY(rotatePanel, 300, 0.2f);
+                LeanTween.moveY(rotatePanel, 1000, 0.2f);
             }
         if (buildPanel.anchoredPosition != new Vector2(0, -600))
             {
                 LeanTween.moveY(buildPanel, -600, 0.2f);
             }
         //todos estos "if" revisan si estan bajados los paneles para subirlos nuevamente al volver a idle
+        //tambien hay que revisar si funcionan los de 1000
 
     }
     if (state == manager.BuildState)
@@ -89,24 +106,31 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
     }
     if (state == manager.PlacingState)
     {
-        LeanTween.moveY(idlePanel, -300, 0.2f);
-        LeanTween.moveY(placingPanel, -300, 0.2f);
+        LeanTween.moveY(buildPanel, -600, 0.2f);
+        LeanTween.moveY(placingPanel, 800, 0.2f);
     }
     if (state == manager.DeleteState)
     {
         LeanTween.moveY(idlePanel, -300, 0.2f);
-        LeanTween.moveY(deletePanel, -300, 0.2f);
+        LeanTween.moveY(deletePanel, 800, 0.2f);
     }
         if (state == manager.MoveState)
     {
         LeanTween.moveY(idlePanel, -300, 0.2f);
-        LeanTween.moveY(movePanel, -300, 0.2f);
+        LeanTween.moveY(movePanel, 800, 0.2f);
     }
         if (state == manager.RotateState)
     {
         LeanTween.moveY(idlePanel, -300, 0.2f);
-        LeanTween.moveY(rotatePanel, -300, 0.2f);
+        LeanTween.moveY(rotatePanel, 800, 0.2f);
     }
+    // hay que revisar si los valores "800" en los paneles de delete, placing, move, etc... funcionan
 
+}
+
+void OnCatalogItemClicked(PlaceableData data)
+{
+    manager.SelectedPlaceable = data; //primero se envia el dato del TIPO seleccionado
+    manager.SwitchState(manager.PlacingState); //luego sigue el flujo normalito de cambio de estado
 }
 }

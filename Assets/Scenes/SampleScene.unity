@@ -148,6 +148,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 872d6881f1700a54998991a7c824f6d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  mainCamera: {fileID: 0}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 0
+  placedParent: {fileID: 0}
 --- !u!4 &52509000
 Transform:
   m_ObjectHideFlags: 0
@@ -3425,14 +3430,14 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1867203386}
-  - {fileID: 802313439}
-  - {fileID: 2136332586}
-  - {fileID: 583849493}
   - {fileID: 1202822323}
   - {fileID: 1445779214}
   - {fileID: 1747870310}
   - {fileID: 954153767}
+  - {fileID: 1867203386}
+  - {fileID: 802313439}
+  - {fileID: 2136332586}
+  - {fileID: 583849493}
   m_Father: {fileID: 1540999518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -4089,6 +4094,24 @@ MonoBehaviour:
   moveButton: {fileID: 1878172591}
   rotateButton: {fileID: 1307408483}
   backButton: {fileID: 1698871297}
+  catalogButtons:
+  - {fileID: 1202822324}
+  - {fileID: 1445779215}
+  - {fileID: 1747870311}
+  - {fileID: 954153768}
+  - {fileID: 1867203387}
+  - {fileID: 802313440}
+  - {fileID: 2136332587}
+  - {fileID: 583849494}
+  catalogItems:
+  - {fileID: 11400000, guid: 9575beb59e0514105846cadafd8b604f, type: 2}
+  - {fileID: 11400000, guid: 1dd0fcce177e94aca8944ad5f39c5278, type: 2}
+  - {fileID: 11400000, guid: dd168c891724c4daf998c4525c937dc1, type: 2}
+  - {fileID: 11400000, guid: be72abbd4537c453280e8ad40aa00353, type: 2}
+  - {fileID: 11400000, guid: 0a94b283f1ecc41029e379d2370e4768, type: 2}
+  - {fileID: 11400000, guid: 7f3608b9022d94f8aa1990f204a6bcc6, type: 2}
+  - {fileID: 11400000, guid: e8b31a320f6274d9f99d82d7913282ab, type: 2}
+  - {fileID: 11400000, guid: 3aab1d40a97cd4abcab7bb921cc15e1b, type: 2}
 --- !u!4 &2009902169
 Transform:
   m_ObjectHideFlags: 0
