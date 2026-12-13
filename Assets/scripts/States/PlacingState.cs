@@ -12,6 +12,8 @@ public class PlacingState : BaseBuildState
     ghost = null;
     var data = manager.SelectedPlaceable;
     Debug.Log("2. SelectedPlaceable: " + (data == null ? "NULL" : data.name));
+    manager.PlaySfx(manager.ClickSound);
+    
     if (data == null) return;
 
     ghost = Object.Instantiate(data.prefab);
@@ -27,6 +29,7 @@ public class PlacingState : BaseBuildState
         // Cancelar con Escape
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
+            manager.PlaySfx(manager.BackSound);
             manager.SwitchState(manager.IdleState);
             return;
         }
@@ -50,6 +53,7 @@ public class PlacingState : BaseBuildState
                (manager.SelectedPlaceable.prefab,
                 ghost.transform.position,
                 ghost.transform.rotation);
+                manager.PlaySfx(manager.DropSound);
 
                 manager.SwitchState(manager.BuildState);
                 return; //esto te devuelve al modo build tras colocar cada objeto
@@ -66,9 +70,4 @@ public class PlacingState : BaseBuildState
         if (ghost != null) Object.Destroy(ghost);
         ghost = null;
     }
-
-    Vector3 Snap(Vector3 p, float cell) => new Vector3(
-        Mathf.Round(p.x / cell) * cell,
-        p.y,
-        Mathf.Round(p.z / cell) * cell);
 }

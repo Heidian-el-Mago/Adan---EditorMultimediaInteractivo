@@ -4,12 +4,16 @@ using UnityEngine.InputSystem;
 
 public class DeleteState : BaseBuildState
 {
-    public override void EnterState(GameManager manager) { }
+    public override void EnterState(GameManager manager)
+    {
+        
+    }
 
     public override void UpdateState(GameManager manager)
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
+            manager.PlaySfx(manager.BackSound);
             manager.SwitchState(manager.IdleState);
             return;
         }
@@ -24,6 +28,7 @@ public class DeleteState : BaseBuildState
             Debug.Log("Golpeo: " + hit.collider.name + " | tag: " + hit.collider.tag);            
             if (!hit.collider.CompareTag("Indestructible"))
                 Object.Destroy(hit.collider.transform.root.gameObject);
+                manager.PlaySfx(manager.DeleteSound);
         }
     }
 

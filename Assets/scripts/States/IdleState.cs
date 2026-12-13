@@ -7,5 +7,8 @@ public class IdleState : BaseBuildState
         Debug.Log("Idle");
     }
     public override void UpdateState(GameManager manager) { }
-    public override void ExitState(GameManager manager) { }
+    public override void ExitState(GameManager manager)
+    {
+        manager.PlaySfx(manager.ClickSound);
+    }
 }

@@ -17,6 +17,16 @@ public class UILogic : MonoBehaviour
     [SerializeField] Button rotateButton;
     [SerializeField] Button backButton; //te devuelve al menu inicial (idle)
 
+    [Header("Audio")]
+[SerializeField] AudioSource audioSource;
+[SerializeField] AudioClip backSound;
+void PlaySound(AudioClip clip)
+{
+    if (clip != null)
+        audioSource.PlayOneShot(clip);
+}
+
+
     [Header("Catálogo")]
     [SerializeField] Button[] catalogButtons; // los 8 botones blancos
     [SerializeField] PlaceableData[] catalogItems; // los 8 assets, en el mismo orden
@@ -29,24 +39,24 @@ void OnEnable() //OnEnable en vez de Start para poder usar la funcion setActive 
     idlePanel.anchoredPosition = new Vector2(0, 0); //lo coloca donde deberia estar
 
     buildPanel.anchoredPosition = new Vector2(0, -600); 
-    placingPanel.anchoredPosition = new Vector2(0, 1000);
-    deletePanel.anchoredPosition = new Vector2(0, 1000);
-    movePanel.anchoredPosition = new Vector2(0, 1000);
-    rotatePanel.anchoredPosition = new Vector2(0, 1000);
+    placingPanel.anchoredPosition = new Vector2(0, -600);
+    deletePanel.anchoredPosition = new Vector2(0, -600);
+    movePanel.anchoredPosition = new Vector2(0, -600);
+    rotatePanel.anchoredPosition = new Vector2(0, -600);
     //todos estos Canvas salen fuera de la interfaz, se iran colocando y apareciendo cuandos sean llamados
     //falta comprobar si 1000 lo oculta correctamente
      
 
     buildButton.onClick.AddListener(() => manager.SwitchState(manager.BuildState));
      // UILogic.OnEnable
-deleteButton.onClick.AddListener(() =>
-{
-    Debug.Log("Botón Delete pulsado");
-    manager.SwitchState(manager.DeleteState);
-});
+    deleteButton.onClick.AddListener(() => manager.SwitchState(manager.DeleteState));
     moveButton.onClick.AddListener(() => manager.SwitchState(manager.MoveState));
     rotateButton.onClick.AddListener(() => manager.SwitchState(manager.RotateState));
-    backButton.onClick.AddListener(() => manager.SwitchState(manager.IdleState));
+    backButton.onClick.AddListener(() =>
+{
+    PlaySound(backSound);
+    manager.SwitchState(manager.IdleState);
+});
     //en función del boton presionado pide al manager cambiar el estado
 
     for (int i = 0; i < catalogButtons.Length; i++)
@@ -80,21 +90,21 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
     {
         LeanTween.moveY(idlePanel, 0, 0.2f);
 
-        if (placingPanel.anchoredPosition != new Vector2(0, 1000))
+        if (placingPanel.anchoredPosition != new Vector2(0, 600))
             {
-                LeanTween.moveY(placingPanel, 1000, 0.2f);
+                LeanTween.moveY(placingPanel, 600, 0.2f);
             }
-        if (movePanel.anchoredPosition != new Vector2(0, 1000))
+        if (movePanel.anchoredPosition != new Vector2(0, 600))
             {
-                LeanTween.moveY(movePanel, 1000, 0.2f);
+                LeanTween.moveY(movePanel, 600, 0.2f);
             }
-        if (deletePanel.anchoredPosition != new Vector2(0, 1000))
+        if (deletePanel.anchoredPosition != new Vector2(0, 600))
             {
-                LeanTween.moveY(deletePanel, 1000, 0.2f);
+                LeanTween.moveY(deletePanel, 600, 0.2f);
             }
-        if (rotatePanel.anchoredPosition != new Vector2(0, 1000))
+        if (rotatePanel.anchoredPosition != new Vector2(0, 600))
             {
-                LeanTween.moveY(rotatePanel, 1000, 0.2f);
+                LeanTween.moveY(rotatePanel, 600, 0.2f);
             }
         if (buildPanel.anchoredPosition != new Vector2(0, -600))
             {
@@ -108,26 +118,27 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
     {
         LeanTween.moveY(idlePanel, -300, 0.2f);
         LeanTween.moveY(buildPanel, -10, 0.2f);
+        LeanTween.moveY(placingPanel, 600, 0.2f);
     }
     if (state == manager.PlacingState)
     {
         LeanTween.moveY(buildPanel, -600, 0.2f);
-        LeanTween.moveY(placingPanel, 800, 0.2f);
+        LeanTween.moveY(placingPanel, -10, 0.2f);
     }
     if (state == manager.DeleteState)
     {
-        LeanTween.moveY(idlePanel, -300, 0.2f);
-        LeanTween.moveY(deletePanel, 800, 0.2f);
+        LeanTween.moveY(idlePanel, -600, 0.2f);
+        LeanTween.moveY(deletePanel, -10, 0.2f);
     }
         if (state == manager.MoveState)
     {
-        LeanTween.moveY(idlePanel, -300, 0.2f);
-        LeanTween.moveY(movePanel, 800, 0.2f);
+        LeanTween.moveY(idlePanel, -600, 0.2f);
+        LeanTween.moveY(movePanel, -10, 0.2f);
     }
         if (state == manager.RotateState)
     {
-        LeanTween.moveY(idlePanel, -300, 0.2f);
-        LeanTween.moveY(rotatePanel, 800, 0.2f);
+        LeanTween.moveY(idlePanel, -600, 0.2f);
+        LeanTween.moveY(rotatePanel, -10, 0.2f);
     }
     // hay que revisar si los valores "800" en los paneles de delete, placing, move, etc... funcionan
 

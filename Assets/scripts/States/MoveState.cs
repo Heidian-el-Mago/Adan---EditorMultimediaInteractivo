@@ -10,12 +10,14 @@ public class MoveState : BaseBuildState
     public override void EnterState(GameManager manager)
     {
         grabbed = null;
+
     }
 
     public override void UpdateState(GameManager manager)
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
+            manager.PlaySfx(manager.BackSound);
             manager.SwitchState(manager.IdleState);
             return;
         }
@@ -49,6 +51,8 @@ public class MoveState : BaseBuildState
         // 3. Soltar: al levantar el clic
         if (grabbed != null && Mouse.current.leftButton.wasReleasedThisFrame)
             Release();
+            
+            
     }
 
     public override void ExitState(GameManager manager)

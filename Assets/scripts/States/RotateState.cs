@@ -15,6 +15,7 @@ public class RotateState : BaseBuildState
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
+            manager.PlaySfx(manager.BackSound);
             manager.SwitchState(manager.IdleState);
             return;
         }
@@ -33,17 +34,20 @@ public class RotateState : BaseBuildState
                 !hit.collider.CompareTag("Indestructible"))
             {
                 clicked = hit.collider.transform.root;
+                manager.PlaySfx(manager.SelectSound);
             }
 
             // Mismo objeto, o clic en el suelo -> deseleccionar. Otro objeto -> seleccionarlo.
             selected = (clicked == selected) ? null : clicked;
+            manager.PlaySfx(manager.SelectSound);
         }
 
         // Clic derecho: girar 90 grados el seleccionado
         if (selected != null && Mouse.current.rightButton.wasPressedThisFrame)
         {
-            selected.Rotate(0f, 90f, 0f, Space.World);   // eje vertical
-            // Si de verdad quieres el eje Z: selected.Rotate(0f, 0f, 90f, Space.World);
+            selected.Rotate(0f, 90f, 0f, Space.World);
+            manager.PlaySfx(manager.RotateSound);
+
         }
     }
 
