@@ -27,8 +27,10 @@ public class DeleteState : BaseBuildState
         {
             Debug.Log("Golpeo: " + hit.collider.name + " | tag: " + hit.collider.tag);            
             if (!hit.collider.CompareTag("Indestructible"))
+            {
                 Object.Destroy(hit.collider.transform.root.gameObject);
                 manager.PlaySfx(manager.DeleteSound);
+            }
         }
     }
 
