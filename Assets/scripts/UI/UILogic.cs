@@ -1,3 +1,4 @@
+using System.Drawing;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,7 +20,12 @@ public class UILogic : MonoBehaviour
     [SerializeField] Button moveButton;
     [SerializeField] Button rotateButton;
     [SerializeField] Button personalizarButton;
+    [SerializeField] Button redButton;
+    [SerializeField] Button blueButton;
+    [SerializeField] Button greenButton;
+    [SerializeField] Button yellowButton;
     [SerializeField] Button backButton; //te devuelve al menu inicial (idle)
+    
 
     [Header("Audio")]
 [SerializeField] AudioSource audioSource;
@@ -46,14 +52,13 @@ void OnEnable() //OnEnable en vez de Start para poder usar la funcion setActive 
     placingPanel.anchoredPosition = new Vector2(0, 600);
     deletePanel.anchoredPosition = new Vector2(0, 600);
     movePanel.anchoredPosition = new Vector2(0, 600);
-    personalizarPanel.anchoredPosition = new Vector2(0, 600);
+    personalizarPanel.anchoredPosition = new Vector2(0, -1200);
     rotatePanel.anchoredPosition = new Vector2(0, 600);
     backPanel.anchoredPosition = new Vector2(-600, 0);
     //todos estos Canvas salen fuera de la interfaz, se iran colocando y apareciendo cuandos sean llamados
      
 
     buildButton.onClick.AddListener(() => manager.SwitchState(manager.BuildState));
-     // UILogic.OnEnable
     deleteButton.onClick.AddListener(() => manager.SwitchState(manager.DeleteState));
     moveButton.onClick.AddListener(() => manager.SwitchState(manager.MoveState));
     rotateButton.onClick.AddListener(() => manager.SwitchState(manager.RotateState));
@@ -63,9 +68,13 @@ void OnEnable() //OnEnable en vez de Start para poder usar la funcion setActive 
     manager.SwitchState(manager.IdleState);
 });
     personalizarButton.onClick.AddListener(() => manager.SwitchState(manager.PersonalizarState));
-    //en función del boton presionado pide al manager cambiar el estado
+    redButton.onClick.AddListener(() => OnColorClicked("red"));
+    blueButton.onClick.AddListener(() => OnColorClicked("blue"));
+    greenButton.onClick.AddListener(() => OnColorClicked("green"));
+    yellowButton.onClick.AddListener(() => OnColorClicked("yellow"));
+        //en función del boton presionado pide al manager cambiar el estado
 
-    for (int i = 0; i < catalogButtons.Length; i++)
+        for (int i = 0; i < catalogButtons.Length; i++)
 {
     PlaceableData item = catalogItems[i];   // copia local, imprescindible
     catalogButtons[i].onClick.AddListener(() => OnCatalogItemClicked(item));
@@ -105,9 +114,9 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
             {
                 LeanTween.moveY(movePanel, 600, 0.2f);
             }
-        if (personalizarPanel.anchoredPosition != new Vector2(0, 600))
+        if (personalizarPanel.anchoredPosition != new Vector2(0, -1200))
             {
-                LeanTween.moveY(personalizarPanel, 600, 0.2f);
+                LeanTween.moveY(personalizarPanel, -1200, 0.2f);
             }
         if (deletePanel.anchoredPosition != new Vector2(0, 600))
             {
@@ -171,4 +180,8 @@ void OnCatalogItemClicked(PlaceableData data)
     manager.SelectedPlaceable = data; //primero se envia el dato del TIPO seleccionado
     manager.SwitchState(manager.PlacingState); //luego sigue el flujo normalito de cambio de estado
 }
+void OnColorClicked(string color)
+    {
+        manager.ChangeColor(color);
+    }
 }

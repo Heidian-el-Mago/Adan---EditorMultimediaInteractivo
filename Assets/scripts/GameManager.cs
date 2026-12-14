@@ -27,10 +27,31 @@ public class GameManager : MonoBehaviour
 [SerializeField] AudioClip clickSound;
 [SerializeField] AudioClip backSound;
 
-public void PlaySfx(AudioClip clip)
+[SerializeField] Material redMaterial;
+[SerializeField] Material greenMaterial;
+[SerializeField] Material blueMaterial;
+[SerializeField] Material yellowMaterial;
+
+[SerializeField] string colorfinal;
+
+
+
+
+    public void PlaySfx(AudioClip clip)
 {
     if (clip != null) sfxSource.PlayOneShot(clip);
 }
+    public void ChangeColorClick(GameObject objetoSeleccionado)
+    {
+        if(colorfinal == "red")
+        objetoSeleccionado.GetComponent<MeshRenderer>().material = redMaterial;
+        if (colorfinal == "green")
+            objetoSeleccionado.GetComponent<MeshRenderer>().material = greenMaterial;
+        if (colorfinal == "blue")
+            objetoSeleccionado.GetComponent<MeshRenderer>().material = blueMaterial;
+        if (colorfinal == "yellow")
+            objetoSeleccionado.GetComponent<MeshRenderer>().material = yellowMaterial;
+    }
 
 public AudioClip PlaceSound => placeSound;
 public AudioClip PickSound => pickSound;
@@ -46,6 +67,7 @@ public AudioClip BackSound => backSound;
     public PlaceableData SelectedPlaceable { get; set; }
 
     public event Action<BaseBuildState> StateChanged;
+
 
     void Start()
     {
@@ -65,5 +87,10 @@ public AudioClip BackSound => backSound;
         currentState = state;
         state.EnterState(this);
         StateChanged?.Invoke(state);
+    }
+    public void ChangeColor(string color)
+    {
+        Debug.Log(color);
+        colorfinal = color;
     }
 }
