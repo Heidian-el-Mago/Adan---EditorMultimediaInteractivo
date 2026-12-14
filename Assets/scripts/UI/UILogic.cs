@@ -39,7 +39,7 @@ void OnEnable() //OnEnable en vez de Start para poder usar la funcion setActive 
 
     idlePanel.anchoredPosition = new Vector2(0, 0); //lo coloca donde deberia estar
 
-    buildPanel.anchoredPosition = new Vector2(0, -1100); 
+    buildPanel.anchoredPosition = new Vector2(0, -1200); 
     placingPanel.anchoredPosition = new Vector2(0, 600);
     deletePanel.anchoredPosition = new Vector2(0, 600);
     movePanel.anchoredPosition = new Vector2(0, 600);
@@ -108,9 +108,9 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
             {
                 LeanTween.moveY(rotatePanel, 600, 0.2f);
             }
-        if (buildPanel.anchoredPosition != new Vector2(0, -1100))
+        if (buildPanel.anchoredPosition != new Vector2(0, -1200))
             {
-                LeanTween.moveY(buildPanel, -1100, 0.2f);
+                LeanTween.moveY(buildPanel, -1200, 0.2f);
             }
         //todos estos "if" revisan si estan bajados los paneles para subirlos nuevamente al volver a idle
         //tambien hay que revisar si funcionan los de 1000
@@ -118,33 +118,33 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
     }
     if (state == manager.BuildState)
     {
-        LeanTween.moveY(idlePanel, -300, 0.2f);
-        LeanTween.moveY(buildPanel, -10, 0.2f);
+        LeanTween.moveY(idlePanel, -600, 0.2f);
+        LeanTween.moveY(buildPanel, 50, 0.2f);
         LeanTween.moveY(placingPanel, 600, 0.2f);
         LeanTween.moveX(backPanel, 0, 0.2f);
     }
     if (state == manager.PlacingState)
     {
-        LeanTween.moveY(buildPanel, -1000, 0.2f);
-        LeanTween.moveY(placingPanel, -10, 0.2f);
+        LeanTween.moveY(buildPanel, -1200, 0.2f);
+        LeanTween.moveY(placingPanel, 50, 0.2f);
         LeanTween.moveX(backPanel, 0, 0.2f);
     }
     if (state == manager.DeleteState)
     {
         LeanTween.moveY(idlePanel, -600, 0.2f);
-        LeanTween.moveY(deletePanel, -10, 0.2f);
+        LeanTween.moveY(deletePanel, 50, 0.2f);
         LeanTween.moveX(backPanel, 0, 0.2f);
     }
         if (state == manager.MoveState)
     {
         LeanTween.moveY(idlePanel, -600, 0.2f);
-        LeanTween.moveY(movePanel, -10, 0.2f);
+        LeanTween.moveY(movePanel, 50, 0.2f);
         LeanTween.moveX(backPanel, 0, 0.2f);
     }
         if (state == manager.RotateState)
     {
         LeanTween.moveY(idlePanel, -600, 0.2f);
-        LeanTween.moveY(rotatePanel, -10, 0.2f);
+        LeanTween.moveY(rotatePanel, 50, 0.2f);
         LeanTween.moveX(backPanel, 0, 0.2f);
     }
     // hay que revisar si los valores "800" en los paneles de delete, placing, move, etc... funcionan
