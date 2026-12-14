@@ -10,12 +10,15 @@ public class UILogic : MonoBehaviour
     [SerializeField] RectTransform movePanel;
     [SerializeField] RectTransform rotatePanel;
     [SerializeField] RectTransform backPanel;
+    [SerializeField] RectTransform personalizarPanel;
+
     [SerializeField] GameManager manager;
 
     [SerializeField] Button buildButton;
     [SerializeField] Button deleteButton;
     [SerializeField] Button moveButton;
     [SerializeField] Button rotateButton;
+    [SerializeField] Button personalizarButton;
     [SerializeField] Button backButton; //te devuelve al menu inicial (idle)
 
     [Header("Audio")]
@@ -43,6 +46,7 @@ void OnEnable() //OnEnable en vez de Start para poder usar la funcion setActive 
     placingPanel.anchoredPosition = new Vector2(0, 600);
     deletePanel.anchoredPosition = new Vector2(0, 600);
     movePanel.anchoredPosition = new Vector2(0, 600);
+    personalizarPanel.anchoredPosition = new Vector2(0, 600);
     rotatePanel.anchoredPosition = new Vector2(0, 600);
     backPanel.anchoredPosition = new Vector2(-600, 0);
     //todos estos Canvas salen fuera de la interfaz, se iran colocando y apareciendo cuandos sean llamados
@@ -58,6 +62,7 @@ void OnEnable() //OnEnable en vez de Start para poder usar la funcion setActive 
     PlaySound(backSound);
     manager.SwitchState(manager.IdleState);
 });
+    personalizarButton.onClick.AddListener(() => manager.SwitchState(manager.PersonalizarState));
     //en función del boton presionado pide al manager cambiar el estado
 
     for (int i = 0; i < catalogButtons.Length; i++)
@@ -99,6 +104,10 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
         if (movePanel.anchoredPosition != new Vector2(0, 600))
             {
                 LeanTween.moveY(movePanel, 600, 0.2f);
+            }
+        if (personalizarPanel.anchoredPosition != new Vector2(0, 600))
+            {
+                LeanTween.moveY(personalizarPanel, 600, 0.2f);
             }
         if (deletePanel.anchoredPosition != new Vector2(0, 600))
             {
@@ -147,9 +156,15 @@ void OnStateChanged(BaseBuildState state) //regula las transiciones de la UI cua
         LeanTween.moveY(rotatePanel, 50, 0.2f);
         LeanTween.moveX(backPanel, 0, 0.2f);
     }
-    // hay que revisar si los valores "800" en los paneles de delete, placing, move, etc... funcionan
+        if (state == manager.PersonalizarState)
+    {
+        LeanTween.moveY(idlePanel, -600, 0.2f);
+        LeanTween.moveY(personalizarPanel, 50, 0.2f);
+        LeanTween.moveX(backPanel, 0, 0.2f);
+    }
+        // hay que revisar si los valores "800" en los paneles de delete, placing, move, etc... funcionan
 
-}
+    }
 
 void OnCatalogItemClicked(PlaceableData data)
 {

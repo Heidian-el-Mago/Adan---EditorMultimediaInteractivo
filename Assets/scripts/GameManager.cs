@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     public MoveState MoveState = new MoveState();
     public PlacingState PlacingState = new PlacingState();
     public RotateState RotateState = new RotateState();
+    public PersonalizarState PersonalizarState = new PersonalizarState();
 
     [Header("Colocación")]
     [SerializeField] Camera mainCamera;
